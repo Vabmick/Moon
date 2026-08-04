@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Darshana ❤️</title>
+  
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+  
+  <!-- Google Fonts: Playfair Display, Alex Brush, Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Floating Heart & Star Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Interactive Sparkle Trail Layer -->
+  <div id="trail-container" aria-hidden="true"></div>
+
+  <!-- Dynamic Particle Burst Overlay -->
+  <div id="particle-container" aria-hidden="true"></div>
+
+  <!-- Header Utilities -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="badge" id="recipient-badge">For Darshana</span>
+    </div>
+    <div class="header-right">
+      <button id="sound-btn" class="icon-btn" aria-label="Toggle chime sound" title="Toggle sound">
+        <svg id="sound-on-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="sound-off-icon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+          <path d="M9 9v6a1 1 0 0 0 1 1h4.59l4.7 4.7A1 1 0 0 0 21 20V4a1 1 0 0 0-1.7-.7l-2.6 2.6"></path>
+          <path d="M6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3"></path>
+        </svg>
+      </button>
+      <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle Dark/Light mode">
+        <svg id="moon-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="sun-icon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Stage -->
+  <main class="app-stage">
+    <div class="glass-card" id="main-glass-card">
+      <!-- Decorative Sparkle Motion Graphics Elements -->
+      <div class="sparkle sparkle-top-left" aria-hidden="true">✨</div>
+      <div class="sparkle sparkle-top-right" aria-hidden="true">✨</div>
+      <div class="sparkle sparkle-bottom-left" aria-hidden="true">💖</div>
+      <div class="sparkle sparkle-bottom-right" aria-hidden="true">✨</div>
+
+      <!-- LANDING STATE -->
+      <section id="landing-screen" class="card-screen active">
+        <div class="heart-pulse-wrapper" id="landing-heart-wrapper">
+          <svg class="landing-heart-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <div class="heart-glow-ring"></div>
+        </div>
+
+        <div class="landing-content">
+          <p class="landing-tag">A Special Note</p>
+          <p class="landing-subtitle">You have a message waiting.</p>
+          <button id="open-btn" class="primary-btn">
+            <span>Tap to open</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- REVEAL STATE -->
+      <section id="reveal-screen" class="card-screen hidden" aria-live="polite">
+        <!-- Concentric Expanding Pulse Rings -->
+        <div class="rings-container" aria-hidden="true">
+          <div class="pulse-ring ring-1"></div>
+          <div class="pulse-ring ring-2"></div>
+          <div class="pulse-ring ring-3"></div>
+        </div>
+
+        <!-- Main Pop-in Heart with Motion Aura -->
+        <div class="reveal-heart-wrapper" id="reveal-heart">
+          <svg class="reveal-heart-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <div class="heart-pop-aura"></div>
+        </div>
+
+        <!-- Romantic Message Typewriter Container -->
+        <div class="message-wrapper">
+          <h1 class="romantic-message" id="romantic-heading">
+            <span id="typewriter-text"></span>
+            <span id="typewriter-cursor" class="cursor">|</span>
+          </h1>
+        </div>
+
+        <!-- Action Bar (Appears after text finishes typing) -->
+        <div id="action-bar" class="action-bar hidden">
+          <button id="replay-btn" class="secondary-btn" title="Replay Animation">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Replay</span>
+          </button>
+          <button id="share-btn" class="secondary-btn" title="Copy Link">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span id="share-btn-text">Share Link</span>
+          </button>
+          <button id="custom-btn" class="secondary-btn" title="Customize Message">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Personalize</span>
+          </button>
+          <a href="game.html" class="secondary-btn" title="Play Couple's Quiz">
+            <span style="font-size: 1rem;">🎮</span>
+            <span>Play Quiz</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal for Creating Custom Secret Message -->
+  <div id="custom-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="close-modal-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      <h2 id="modal-title" class="modal-title">Create a Secret Note ✨</h2>
+      <p class="modal-desc">Personalize this animated reveal page for your special someone.</p>
+      
+      <form id="custom-form" class="modal-form">
+        <div class="form-group">
+          <label for="input-name">Recipient Name</label>
+          <input type="text" id="input-name" placeholder="e.g. Darshana" required maxlength="30" value="Darshana">
+        </div>
+        <div class="form-group">
+          <label for="input-message">Romantic Message</label>
+          <textarea id="input-message" rows="3" placeholder="e.g. I love you so much" required maxlength="120">I love you so much</textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn full-width">Generate Secret Link ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="alert">Link copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

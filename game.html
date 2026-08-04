@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Well Do You Know Me? — For Darshana ❤️</title>
+  
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+  
+  <!-- Google Fonts: Playfair Display, Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Reusing base variables from style.css + game.css -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <!-- Ambient Floating Heart & Star Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Interactive Trail Layer -->
+  <div id="trail-container" aria-hidden="true"></div>
+
+  <!-- Header Controls -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="index.html" class="game-nav-link" aria-label="Return to Love Note">
+        <svg viewBox="0 0 24 24" class="game-link-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Love Note</span>
+      </a>
+      <span class="badge" id="recipient-badge">For Darshana</span>
+    </div>
+    <div class="header-right">
+      <button id="sound-btn" class="icon-btn" aria-label="Toggle chime sound" title="Toggle sound">
+        <svg id="sound-on-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="sound-off-icon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+          <path d="M9 9v6a1 1 0 0 0 1 1h4.59l4.7 4.7A1 1 0 0 0 21 20V4a1 1 0 0 0-1.7-.7l-2.6 2.6"></path>
+          <path d="M6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3"></path>
+        </svg>
+      </button>
+      <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle Dark/Light mode">
+        <svg id="moon-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="sun-icon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Stage -->
+  <main class="app-stage">
+    <div class="glass-card game-glass-card" id="main-glass-card">
+      <div class="sparkle sparkle-top-left" aria-hidden="true">✨</div>
+      <div class="sparkle sparkle-top-right" aria-hidden="true">🎮</div>
+      <div class="sparkle sparkle-bottom-left" aria-hidden="true">💖</div>
+      <div class="sparkle sparkle-bottom-right" aria-hidden="true">✨</div>
+
+      <!-- GAME QUESTION STAGE -->
+      <section id="game-question-screen" class="game-screen active">
+        <!-- Progress Bar Header -->
+        <div class="game-progress-header">
+          <span id="game-progress-text" class="game-progress-text">Question 1 of 7</span>
+          <div class="game-progress-track">
+            <div id="game-progress-bar" class="game-progress-fill" style="width: 14%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Prompt -->
+        <div class="game-prompt-wrapper">
+          <p class="game-tag">This or That</p>
+          <h2 id="game-question-title" class="game-question-title">What is Darshana's ideal weekend getaway?</h2>
+        </div>
+
+        <!-- Options Container -->
+        <div class="game-options-grid">
+          <button id="game-option-a" class="game-option-card" tabindex="0" aria-label="Option A">
+            <span class="game-option-icon" id="game-option-a-icon">🎬</span>
+            <span class="game-option-text" id="game-option-a-text">Cozy Movie Night</span>
+          </button>
+          
+          <div class="game-or-badge" aria-hidden="true">OR</div>
+
+          <button id="game-option-b" class="game-option-card" tabindex="0" aria-label="Option B">
+            <span class="game-option-icon" id="game-option-b-icon">🏖️</span>
+            <span class="game-option-text" id="game-option-b-text">Sunny Beach Day</span>
+          </button>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="game-bottom-bar">
+          <button id="game-back-btn" class="secondary-btn" disabled title="Previous Question">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Previous</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GAME RESULTS STAGE -->
+      <section id="game-results-screen" class="game-screen hidden">
+        <div class="game-results-header">
+          <div class="reveal-heart-wrapper animate-pop-in">
+            <svg class="reveal-heart-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h2 id="game-results-title" class="game-results-title">Quiz Completed! ✨</h2>
+          <p id="game-results-summary" class="game-results-summary">You know her preference 6/7 times! You two are in total sync.</p>
+        </div>
+
+        <div id="game-answers-summary" class="game-answers-list"></div>
+
+        <div class="game-results-actions">
+          <button id="game-play-again-btn" class="primary-btn">
+            <span>Play Again 🔄</span>
+          </button>
+          <a href="index.html" class="secondary-btn">
+            <span>Return to Love Note ❤️</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="alert">Link copied to clipboard!</div>
+
+  <script src="game.js"></script>
+</body>
+</html>
