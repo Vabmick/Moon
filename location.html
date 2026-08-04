@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Location Sharing — For Darshana ❤️</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/location.css">
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+
+  <main class="app-stage" style="padding-top: 10px;">
+    <div class="location-container">
+      
+      <!-- Top Control Bar -->
+      <div class="location-header-card">
+        <div>
+          <h1 style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--text-main);">
+            Live Location 📍
+          </h1>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
+            Scoped strictly to your couple space
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="location-status-badge" id="my-sharing-status-badge">
+            <span class="location-status-pulse"></span>
+            <span id="my-sharing-status-text">Sharing Off</span>
+          </div>
+
+          <button type="button" class="primary-btn" id="location-toggle-btn">
+            <span id="location-toggle-text">Share My Location</span> 📍
+          </button>
+        </div>
+      </div>
+
+      <!-- Error / Permission Denied Banner -->
+      <div class="location-error-banner hidden" id="location-error-banner">
+        <span>⚠️</span>
+        <span id="location-error-text">Browser location permission is required to share your location.</span>
+      </div>
+
+      <!-- Map Wrapper -->
+      <div class="map-wrapper">
+        <div id="map-element"></div>
+      </div>
+
+      <!-- Partner Status Cards -->
+      <div class="location-partners-bar">
+        <div class="location-partner-card">
+          <div class="location-avatar-ring">👤</div>
+          <div class="location-partner-info">
+            <div class="location-partner-name" id="user-name-display">You</div>
+            <div class="location-partner-time" id="user-time-display">Not sharing location right now</div>
+          </div>
+        </div>
+
+        <div class="location-partner-card">
+          <div class="location-avatar-ring">👸</div>
+          <div class="location-partner-info">
+            <div class="location-partner-name" id="partner-name-display">Darshana</div>
+            <div class="location-partner-time" id="partner-time-display">Not sharing location right now</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert">Location updated!</div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/location.js"></script>
+</body>
+</html>

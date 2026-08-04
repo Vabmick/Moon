@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Goals & Habits — For Darshana ❤️</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/goals.css">
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+
+  <main class="app-stage" style="padding-top: 10px;">
+    <div class="goals-container">
+      
+      <!-- Progress Bar Card -->
+      <div class="goals-progress-card">
+        <div class="goals-progress-header">
+          <h1 class="goals-progress-title">Today's Progress 🎯</h1>
+          <span class="goals-progress-percent" id="goals-percent-text">0%</span>
+        </div>
+        <div class="goals-progress-track">
+          <div class="goals-progress-fill" id="goals-progress-bar" style="width: 0%;"></div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); text-align: right;" id="goals-summary-text">
+          0 of 0 tasks completed today
+        </p>
+      </div>
+
+      <!-- Scope Filter Tabs -->
+      <div class="goals-tabs">
+        <button type="button" class="goals-tab-btn active" id="tab-all-goals">All Goals</button>
+        <button type="button" class="goals-tab-btn" id="tab-couple-goals">💕 Couple Goals</button>
+        <button type="button" class="goals-tab-btn" id="tab-personal-goals">👤 Personal</button>
+      </div>
+
+      <!-- Add Goal Form Card -->
+      <form id="add-goal-form" class="goals-add-card">
+        <div class="goals-add-row">
+          <input type="text" id="goal-input-title" class="goals-input-text" placeholder="Add a new goal (e.g. Drink 2L Water 💧, Text Good Morning ☀️)" required maxlength="90">
+          <button type="submit" class="primary-btn" style="padding: 10px 18px;">
+            <span>Add</span> ➕
+          </button>
+        </div>
+
+        <div class="goals-options-row">
+          <label class="goals-checkbox-label">
+            <input type="checkbox" id="goal-is-shared" checked>
+            <span>💕 Couple Goal (visible to both)</span>
+          </label>
+
+          <label class="goals-checkbox-label">
+            <input type="checkbox" id="goal-is-recurring" checked>
+            <span>🔄 Daily Recurring (tracks streak)</span>
+          </label>
+        </div>
+      </form>
+
+      <!-- Goals List Container -->
+      <div class="goals-list" id="goals-list-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert">Task updated!</div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/goals.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Couple Journal — For Darshana ❤️</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+
+  <main class="app-stage" style="padding-top: 10px;">
+    <div class="journal-container">
+      
+      <!-- Top Bar & Filters -->
+      <div class="journal-header-actions">
+        <h1 class="journal-title">Our Journal 📖</h1>
+        <div class="journal-filter-pills">
+          <button type="button" class="journal-pill active" id="filter-all">All Entries</button>
+          <button type="button" class="journal-pill" id="filter-shared">💕 Shared</button>
+          <button type="button" class="journal-pill" id="filter-private">🔒 Private</button>
+        </div>
+      </div>
+
+      <!-- Editor Card -->
+      <div class="journal-editor-card">
+        <div class="journal-editor-top">
+          <label class="journal-visibility-toggle" id="visibility-toggle-btn">
+            <input type="checkbox" id="visibility-checkbox" style="display: none;">
+            <span id="visibility-icon">💕</span>
+            <span id="visibility-label">Shared with Partner</span>
+          </label>
+          <span class="journal-draft-badge" id="draft-status-text">Draft saved</span>
+        </div>
+
+        <input type="text" id="journal-title-input" class="journal-input-title" placeholder="Entry Title (e.g. Rainy Afternoon Thoughts...)" maxlength="80">
+        <textarea id="journal-body-input" class="journal-textarea-body" placeholder="Write something sweet, a private thought, or a memory for both of you..."></textarea>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="secondary-btn hidden" id="journal-cancel-edit-btn">
+            <span>Cancel Edit</span>
+          </button>
+          <button type="button" class="primary-btn" id="journal-save-btn">
+            <span>Publish Entry</span> ✨
+          </button>
+        </div>
+      </div>
+
+      <!-- Feed Container -->
+      <div class="journal-feed" id="journal-feed">
+        <div class="journal-empty-state">
+          Loading journal entries... 📖
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert">Entry saved!</div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>

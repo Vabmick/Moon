@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "pairings": {
+      "$pairingId": {
+        ".read": "auth != null && (data.child('partner1/uid').val() === auth.uid || data.child('partner2/uid').val() === auth.uid)",
+        ".write": "auth != null && (!data.exists() || data.child('partner1/uid').val() === auth.uid || data.child('partner2/uid').val() === auth.uid)",
+        
+        "games": {
+          "ludo": {
+            ".read": "auth != null",
+            ".write": "auth != null"
+          },
+          "snl": {
+            ".read": "auth != null",
+            ".write": "auth != null"
+          }
+        },
+        
+        "location": {
+          "$userId": {
+            ".read": "auth != null",
+            ".write": "auth != null && $userId === auth.uid"
+          }
+        }
+      }
+    }
+  }
+}

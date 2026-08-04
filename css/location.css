@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Live Location Sharing Feature Styles (map-, location-)
+   ========================================================================== */
+.location-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.location-header-card {
+  background: var(--card-bg, rgba(255, 255, 255, 0.85));
+  border: 1px solid var(--card-border, rgba(230, 57, 86, 0.2));
+  border-radius: 20px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 20px var(--shadow-glow);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.location-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(107, 114, 128, 0.15);
+  color: #4B5563;
+}
+
+.location-status-badge.active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+
+.location-status-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6B7280;
+}
+
+.location-status-badge.active .location-status-pulse {
+  background: #10B981;
+  box-shadow: 0 0 10px #10B981;
+  animation: location-pulse 1.8s infinite ease-in-out;
+}
+
+@keyframes location-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid var(--card-border, rgba(230, 57, 86, 0.2));
+  box-shadow: 0 12px 32px var(--shadow-glow);
+  background: #e5e3df;
+}
+
+#map-element {
+  width: 100%;
+  height: 100%;
+}
+
+.location-partners-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.location-partner-card {
+  background: var(--card-bg, rgba(255, 255, 255, 0.8));
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.location-avatar-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  border: 2px solid var(--accent-color);
+  flex-shrink: 0;
+}
+
+.location-partner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.location-partner-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.location-partner-time {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.location-error-banner {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #DC2626;
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

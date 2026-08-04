@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Journal Feature Styles (journal-)
+   ========================================================================== */
+.journal-container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.journal-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.journal-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.journal-filter-pills {
+  display: flex;
+  background: var(--accent-soft, rgba(230, 57, 86, 0.08));
+  padding: 4px;
+  border-radius: 14px;
+  gap: 4px;
+}
+
+.journal-pill {
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.journal-pill.active {
+  background: var(--card-bg, rgba(255, 255, 255, 0.9));
+  color: var(--accent-color);
+  box-shadow: 0 4px 12px var(--shadow-glow);
+}
+
+/* Editor Form */
+.journal-editor-card {
+  background: var(--card-bg, rgba(255, 255, 255, 0.85));
+  border: 1px solid var(--card-border, rgba(230, 57, 86, 0.18));
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px var(--shadow-glow);
+}
+
+.journal-editor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.journal-visibility-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--accent-soft);
+  padding: 6px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.journal-draft-badge {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.journal-input-title {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-main);
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.journal-input-title:focus {
+  border-color: var(--accent-color);
+}
+
+.journal-textarea-body {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-main);
+  margin-bottom: 14px;
+  resize: vertical;
+  outline: none;
+}
+
+.journal-textarea-body:focus {
+  border-color: var(--accent-color);
+}
+
+/* Feed Entries */
+.journal-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-entry-card {
+  background: var(--card-bg, rgba(255, 255, 255, 0.8));
+  border: 1px solid var(--card-border, rgba(230, 57, 86, 0.15));
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 4px 16px var(--shadow-glow);
+  transition: all 0.2s ease;
+}
+
+.journal-entry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color);
+}
+
+.journal-entry-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.journal-entry-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.journal-entry-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.journal-entry-heading {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.journal-entry-body {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  margin-bottom: 12px;
+}
+
+.journal-entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.journal-icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.journal-icon-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+}
+
+.journal-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

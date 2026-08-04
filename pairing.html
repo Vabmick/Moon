@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Couple Space & Account — For Darshana ❤️</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👩‍❤️‍👨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/pairing.css">
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+
+  <main class="app-stage">
+    <div class="glass-card pairing-card-container" id="main-glass-card">
+      <div class="sparkle sparkle-top-left" aria-hidden="true">✨</div>
+      <div class="sparkle sparkle-top-right" aria-hidden="true">💖</div>
+
+      <!-- Auth State (If not logged in) -->
+      <section id="auth-section" class="card-screen active">
+        <h2 class="pairing-section-title">Welcome to Couple Space ✨</h2>
+        <p class="pairing-section-subtitle">Create an account or sign in to connect your spaces</p>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tab-login-btn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tab-register-btn">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="modal-form">
+          <div class="form-group" id="name-group" style="display: none;">
+            <label for="auth-name">Your Name</label>
+            <input type="text" id="auth-name" placeholder="e.g. bhaibhav" maxlength="30">
+          </div>
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" placeholder="e.g. love@couple.com" required value="darshana@couple.com">
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" placeholder="••••••••" required value="password123">
+          </div>
+          <button type="submit" class="primary-btn full-width" id="auth-submit-btn">
+            <span>Continue to Couple Space</span> ✨
+          </button>
+        </form>
+      </section>
+
+      <!-- Pairing Management State (When logged in) -->
+      <section id="pairing-section" class="card-screen hidden">
+        <h2 class="pairing-section-title" id="pairing-heading">Pair Your Spaces 💕</h2>
+        <p class="pairing-section-subtitle" id="pairing-subheading">Share an invite code to sync all features</p>
+
+        <div id="unpaired-controls">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab-btn active" id="tab-create-space">Create Space</button>
+            <button type="button" class="auth-tab-btn" id="tab-join-space">Join Space</button>
+          </div>
+
+          <!-- Create Form -->
+          <form id="create-space-form" class="modal-form">
+            <div class="form-group">
+              <label for="partner-input-name">Partner's Name</label>
+              <input type="text" id="partner-input-name" placeholder="e.g. Darshana" required value="Darshana">
+            </div>
+            <button type="submit" class="primary-btn full-width">
+              <span>Generate Invite Code</span> 💌
+            </button>
+          </form>
+
+          <!-- Join Form -->
+          <form id="join-space-form" class="modal-form hidden">
+            <div class="form-group">
+              <label for="invite-code-input">Enter 6-Character Invite Code</label>
+              <input type="text" id="invite-code-input" placeholder="e.g. MOON26" required maxlength="6" style="text-transform: uppercase; letter-spacing: 2px;">
+            </div>
+            <button type="submit" class="primary-btn full-width">
+              <span>Connect Space</span> 🔗
+            </button>
+          </form>
+        </div>
+
+        <!-- Paired Status Display -->
+        <div id="paired-display" class="hidden">
+          <div class="pairing-couple-grid">
+            <div class="pairing-partner-box">
+              <div class="pairing-partner-avatar">👤</div>
+              <div class="pairing-partner-name" id="user-display-name">You</div>
+            </div>
+            <div class="pairing-heart-divider">💖</div>
+            <div class="pairing-partner-box">
+              <div class="pairing-partner-avatar">👸</div>
+              <div class="pairing-partner-name" id="partner-display-name">Darshana</div>
+            </div>
+          </div>
+
+          <p style="text-align: center; font-size: 0.85rem; color: var(--text-muted);">Invite Code for Partner:</p>
+          <div class="pairing-code-badge" id="pairing-code-display" title="Click to copy share link">
+            <span id="code-text">MOON26</span>
+            <span style="font-size: 1rem;">📋</span>
+          </div>
+
+          <p style="text-align: center; font-size: 0.85rem; color: #10B981; margin-bottom: 16px;">
+            ✓ Realtime sync active & scoped to your couple space.
+          </p>
+
+          <div class="pairing-quick-links">
+            <a href="journal.html" class="pairing-link-btn">
+              <span class="pairing-link-icon">📖</span>
+              <span>Journal</span>
+            </a>
+            <a href="goals.html" class="pairing-link-btn">
+              <span class="pairing-link-icon">✅</span>
+              <span>Goals</span>
+            </a>
+            <a href="ludo.html" class="pairing-link-btn">
+              <span class="pairing-link-icon">🎲</span>
+              <span>Ludo</span>
+            </a>
+            <a href="snl.html" class="pairing-link-btn">
+              <span class="pairing-link-icon">🐍</span>
+              <span>Snakes</span>
+            </a>
+            <a href="location.html" class="pairing-link-btn">
+              <span class="pairing-link-icon">📍</span>
+              <span>Location</span>
+            </a>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center;">
+            <button type="button" id="logout-btn" class="secondary-btn" style="padding: 8px 16px; font-size: 0.85rem;">
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert">Copied to clipboard!</div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pairing.js"></script>
+</body>
+</html>

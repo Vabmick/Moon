@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Pairing System & Auth Portal Styles (auth-, pairing-)
+   ========================================================================== */
+.pairing-card-container {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.auth-tabs {
+  display: flex;
+  background: var(--accent-soft, rgba(230, 57, 86, 0.08));
+  border-radius: 16px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-tab-btn.active {
+  background: var(--card-bg, rgba(255, 255, 255, 0.9));
+  color: var(--accent-color, #E63956);
+  box-shadow: 0 4px 12px var(--shadow-glow, rgba(230, 57, 86, 0.15));
+}
+
+.pairing-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.pairing-section-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.pairing-code-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--accent-soft, rgba(230, 57, 86, 0.1));
+  border: 2px dashed var(--accent-color, #E63956);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 20px 0;
+  font-family: monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--accent-color, #E63956);
+  cursor: pointer;
+}
+
+.pairing-code-badge:hover {
+  background: rgba(230, 57, 86, 0.15);
+}
+
+.pairing-couple-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+  text-align: center;
+}
+
+.pairing-partner-box {
+  background: var(--card-bg, rgba(255, 255, 255, 0.6));
+  border: 1px solid var(--card-border, rgba(230, 57, 86, 0.2));
+  border-radius: 16px;
+  padding: 16px 12px;
+}
+
+.pairing-partner-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+}
+
+.pairing-partner-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.pairing-heart-divider {
+  font-size: 1.8rem;
+  animation: pairing-pulse 1.8s infinite ease-in-out;
+}
+
+@keyframes pairing-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.pairing-quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pairing-link-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 10px;
+  background: var(--card-bg, rgba(255, 255, 255, 0.7));
+  border: 1px solid var(--card-border, rgba(230, 57, 86, 0.15));
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.pairing-link-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color);
+  box-shadow: 0 6px 16px var(--shadow-glow);
+}
+
+.pairing-link-icon {
+  font-size: 1.4rem;
+}
